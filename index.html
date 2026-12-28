@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<meta name="description" content="AMSSS Creative Suite : créez des visuels, explorez des effets et préparez vos animations depuis votre téléphone ou ordinateur.">
+<meta name="color-scheme" content="dark">
+<title>AMSSS Creative Suite</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#111c30;--panel2:#17243a;--line:#263750;--cyan:#38bdf8;--green:#10b981;--text:#f8fafc;--muted:#9fb0c5;--danger:#ef4444}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -30%,#163653 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh;padding-bottom:88px}
+button,input,select,textarea{font:inherit}button{border:1px solid transparent;border-radius:10px;padding:10px 13px;background:#263750;color:white;font-weight:650;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}button:hover{border-color:#52708e;background:#304661}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--cyan);color:#071421}.primary:hover{background:#7dd3fc}.good{background:#087f5b}.danger{background:#991b1b}.ghost{background:transparent;border-color:var(--line)}.small{padding:7px 10px;font-size:.85rem}
+header{position:sticky;top:0;z-index:30;background:#0b1120eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px clamp(12px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;height:38px}.brand h1{font-size:1.05rem;line-height:1.15;margin:0;color:#e0f2fe}.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:500;margin-top:3px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:transparent;color:#b7c7d9;border-color:transparent}.tabs button.active{background:#12324a;color:#7dd3fc;border-color:#1d5575}
+main{max-width:1500px;margin:0 auto;padding:20px clamp(12px,2vw,26px)}.workspace{display:none;gap:16px;grid-template-columns:minmax(260px,310px) minmax(0,1fr);align-items:start}.workspace.active{display:grid;animation:enter .28s ease both}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel,.stage,.tile{background:linear-gradient(145deg,#17263b,#101b2d);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;box-shadow:0 12px 36px #0002}.panel{display:flex;flex-direction:column;gap:12px}.panel h2,.stage h2{font-size:1rem;margin:0;color:#7dd3fc}.stage{min-height:420px}.stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+label{display:block;color:#c7d5e5;font-size:.82rem}input:not([type=color]):not([type=file]),select,textarea{display:block;width:100%;margin-top:5px;padding:10px;border-radius:9px;border:1px solid #3b506a;background:#0b1424;color:white;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan)}input[type=color]{width:100%;height:40px;padding:3px;border:1px solid #3b506a;background:#0b1424;border-radius:9px}input[type=file]{width:100%;margin-top:7px;color:var(--muted);font-size:.78rem}.row{display:flex;gap:8px;align-items:end}.row>*{flex:1;min-width:0}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint,.muted{color:var(--muted);font-size:.8rem}.hint{text-align:center;margin:12px 0 0}.canvas-wrap{width:100%;max-width:720px;margin:0 auto;display:flex;justify-content:center;align-items:center;background:repeating-conic-gradient(#152238 0 25%,#101b2d 0 50%) 50%/24px 24px;border:1px solid #33465f;border-radius:12px;padding:12px;overflow:hidden}.canvas-wrap .canvas-container{max-width:100%}.canvas-wrap canvas{max-width:100%;height:auto}.stage-scroll{width:100%;max-width:650px;height:440px;margin:auto;overflow-y:auto;border:1px solid #3b506a;border-radius:12px;background:#0a1322;padding:18px;scrollbar-color:#38536e transparent}.spacer{height:260px;display:grid;place-items:center;text-align:center;color:#8298b2;font-size:.85rem}.reveal-card{opacity:0;transform:translateY(42px);transition:opacity .7s ease,transform .7s ease;padding:54px 20px;text-align:center;border-radius:16px;overflow-wrap:anywhere}.reveal-card.visible{opacity:1;transform:none}.reveal-card.zoom{transform:scale(.82)}.reveal-card.zoom.visible{transform:scale(1)}.reveal-card.left{transform:translateX(-55px)}.reveal-card.left.visible{transform:none}
+pre{white-space:pre;overflow:auto;background:#07101d;color:#a5f3fc;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:.76rem;max-height:230px}
+.library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}.tile{display:flex;flex-direction:column;gap:10px}.tile h3{margin:0;color:#d8efff;font-size:.95rem}.demo{height:155px;background:#050b15;border:1px solid #263750;border-radius:10px;display:grid;place-items:center;overflow:hidden;position:relative}.demo>div{display:grid;place-items:center;text-align:center}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.model{height:150px;display:grid;place-items:center;text-align:center;font-size:1rem;border-radius:13px;padding:10px}
+#notice{display:none;margin:12px auto 0;max-width:1500px;padding:10px 16px;color:#fde68a;background:#422006;border:1px solid #92400e;border-radius:10px;font-size:.85rem}
+footer{padding:18px;text-align:center;color:var(--muted);font-size:.78rem}footer button{font-size:.78rem;padding:6px 9px;background:transparent;color:#9fb0c5}
+dialog{max-width:min(92vw,520px);border:1px solid #3b506a;border-radius:16px;background:#132138;color:white;padding:20px;line-height:1.55}dialog::backdrop{background:#020617bb}dialog h2{color:#7dd3fc;font-size:1.05rem}#splash{position:fixed;inset:0;z-index:100;background:#0b1120;display:grid;place-items:center;pointer-events:none;animation:splashout .35s 1s forwards}#splash img{width:92px;animation:pop .65s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}@keyframes splashout{to{opacity:0;visibility:hidden}}
+@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}.stage{min-height:0}.tabs{position:fixed;z-index:40;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#101b2df2;backdrop-filter:blur(16px);border-top:1px solid var(--line)}.tabs button{font-size:.68rem;padding:9px 3px;line-height:1.15}header{position:relative}.top-actions button{font-size:.78rem;padding:8px}body{padding-bottom:90px}main{padding-top:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><img src="./icon.svg" alt=""></div>
+<header>
+ <div class="brand"><img src="./icon.svg" alt="AMSSS"><div><h1>AMSSS Creative Suite</h1><small>La créativité, sans abonnement.</small></div></div>
+ <div class="top-actions"><button id="installBtn" class="primary" hidden>Installer l’app</button><button id="helpBtn" class="ghost small">Aide</button></div>
+ <nav class="tabs" aria-label="Navigation principale">
+  <button data-tab="models">Modèles</button><button data-tab="design" class="active">Studio Design</button><button data-tab="scroll">Motion</button><button data-tab="inspi">Inspirations</button>
+ </nav>
+</header>
+<div id="notice" role="status"></div>
+<main>
+<section id="tab-design" class="workspace active">
+ <aside class="panel">
+  <h2>Studio graphique</h2>
+  <label>Format du visuel<select id="format"><option value="square">Post carré · 1:1</option><option value="story">Story / statut · 9:16</option><option value="poster">Affiche verticale</option><option value="wide">Bannière · 16:9</option></select></label>
+  <div class="tool-grid"><button id="addText" class="primary">＋ Texte</button><button id="addRect">Rectangle</button><button id="addCircle">Cercle</button><button id="addLine">Ligne</button></div>
+  <label>Importer une image ou un logo<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+  <div class="row"><label>Couleur de l’objet<input id="objColor" type="color" value="#38bdf8"></label><label>Fond du visuel<input id="bgColor" type="color" value="#ffffff"></label></div>
+  <div class="row"><button id="front">↑ Avant</button><button id="back">↓ Arrière</button></div>
+  <div class="row"><button id="undo">↶ Annuler</button><button id="redo">↷ Rétablir</button></div>
+  <button id="delete" class="danger">Supprimer la sélection</button>
+  <div class="row"><button id="newDesign" class="ghost">Nouveau</button><button id="saveDesign" class="ghost">Enregistrer</button></div>
+  <button id="export" class="good">Télécharger PNG HD</button><button id="share" class="primary">Partager le visuel</button>
+  <p class="hint">Double-clique sur un texte pour le modifier. Déplace les objets avec le doigt ou la souris.</p>
+ </aside>
+ <div class="stage"><div class="stage-head"><h2>Zone de création</h2><span class="muted" id="canvasSize">600 × 600 px</span></div><div class="canvas-wrap" id="canvasWrap"><canvas id="designCanvas" width="600" height="600"></canvas></div><p class="hint">Tes créations sont enregistrées localement sur cet appareil.</p></div>
+</section>
+<section id="tab-models" class="workspace">
+ <div class="panel"><h2>Modèles prêts à l’emploi</h2><p class="muted">Choisis une base, puis modifie chaque texte et chaque couleur dans le Studio Design.</p><p class="muted">Le chargement d’un modèle remplace le visuel en cours. Tu peux annuler cette action.</p></div>
+ <div class="stage"><div class="stage-head"><h2>Bibliothèque de modèles</h2></div><div id="modelGrid" class="model-grid"></div></div>
+</section>
+<section id="tab-scroll" class="workspace">
+ <aside class="panel">
+  <h2>Animation au défilement</h2>
+  <label>Titre<input id="motionTitle" value="AMSSS TECHNOLOGICAL INNOVATION"></label>
+  <label>Sous-titre<textarea id="motionSub" rows="3">La technologie au service de vos ambitions.</textarea></label>
+  <label>Effet<select id="motionEffect"><option value="fade">Apparition vers le haut</option><option value="zoom">Zoom progressif</option><option value="left">Glissement latéral</option></select></label>
+  <div class="row"><label>Fond<input id="motionBg" type="color" value="#17263b"></label><label>Texte<input id="motionFg" type="color" value="#7dd3fc"></label></div>
+  <button id="replay" class="primary">Rejouer l’animation</button><button id="copyMotion" class="good">Copier le code HTML/CSS</button>
+ </aside>
+ <div class="stage"><div class="stage-head"><h2>Aperçu interactif</h2><span class="muted">Fais défiler la zone</span></div><div class="stage-scroll" id="motionPreview"><div class="spacer">↓ Fais défiler vers le bas ↓</div><div id="motionWrap"><article id="motionCard" class="reveal-card"><h2 id="previewTitle"></h2><p id="previewSub"></p></article></div><div class="spacer">↑ Remonte pour recommencer ↑</div></div><h2 style="margin-top:16px">Code généré</h2><pre id="motionCode"></pre></div>
+</section>
+<section id="tab-inspi" class="workspace">
+ <div class="panel"><h2>Inspirations & effets</h2><label>Rechercher<input id="effectSearch" placeholder="Ex. néon, bouton, fond…"></label><div id="effectCats" class="tool-grid"></div><p class="muted">Prévisualise un effet et copie son code pour le réutiliser sur ton site.</p></div>
+ <div class="stage"><div class="stage-head"><h2>Bibliothèque d’effets CSS</h2><span class="muted" id="effectCount"></span></div><div id="effectGrid" class="library"></div></div>
+</section>
+</main>
+<footer>AMSSS Technological Innovation · Niamey, Niger · <button data-page="privacy">Confidentialité</button><button data-page="terms">Conditions</button><button data-page="about">À propos</button></footer>
+<dialog id="dialog"><div id="dialogContent"></div><form method="dialog"><button class="primary">Fermer</button></form></dialog>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const notice=(message)=>{const n=$('notice');n.textContent=message;n.style.display='block';clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.style.display='none',4500)};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.workspace').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));fitCanvas();});
+$('helpBtn').onclick=()=>showDialog('<h2>Bienvenue dans AMSSS Creative Suite</h2><p>Crée des affiches, publications, invitations et visuels publicitaires. Ajoute du texte, des formes ou tes propres images, puis exporte ton résultat en PNG HD.</p><p>La rubrique Motion permet de préparer un bloc animé à intégrer sur un site. La rubrique Inspirations rassemble des effets CSS réutilisables.</p><p>Les projets et favoris sont stockés dans le navigateur de cet appareil. Pense à exporter tes créations importantes.</p>');
+function showDialog(html){$('dialogContent').innerHTML=html;$('dialog').showModal()}
+const pages={privacy:'<h2>Confidentialité</h2><p>AMSSS Creative Suite ne demande aucun compte. Les projets et favoris sont enregistrés dans le stockage local de ton navigateur et ne sont pas envoyés à AMSSS.</p><p>La bibliothèque Fabric.js est chargée depuis cdnjs lorsqu’une connexion est disponible. Le navigateur et l’hébergeur traitent les données techniques nécessaires à la connexion.</p><p>Effacer les données du site supprime les projets enregistrés sur cet appareil. Contact : à compléter par AMSSS.</p>',terms:'<h2>Conditions d’utilisation</h2><p>Application fournie en l’état. Tu es responsable des textes, logos, photos et polices que tu importes et de leurs droits d’utilisation. Vérifie tes exports avant toute impression ou publication.</p>',about:'<h2>AMSSS Creative Suite</h2><p>Un studio de création numérique conçu par AMSSS Technological Innovation à Niamey, Niger.</p><p>La technologie au service de vos ambitions.</p>'};
+document.querySelector('footer').addEventListener('click',e=>{const p=e.target.dataset.page;if(p)showDialog(pages[p])});
+let canvas=null,logical={w:600,h:600},history=[],historyIndex=-1,historyTimer=null,restoring=false;
+const FORMATS={square:{w:600,h:600,label:'600 × 600 px'},story:{w:338,h:600,label:'338 × 600 px'},poster:{w:424,h:600,label:'424 × 600 px'},wide:{w:600,h:338,label:'600 × 338 px'}};
+function fitCanvas(){if(!canvas)return;const wrap=$('canvasWrap');const max=Math.max(180,wrap.clientWidth-24);const ratio=Math.min(1,max/logical.w);const el=canvas.lowerCanvasEl;const upper=canvas.upperCanvasEl;[el,upper].forEach(x=>{x.style.width=(logical.w*ratio)+'px';x.style.height=(logical.h*ratio)+'px'});wrap.style.minHeight=(logical.h*ratio+24)+'px';}
+function resizeLogical(key){const f=FORMATS[key]||FORMATS.square;logical={w:f.w,h:f.h};canvas.setDimensions({width:f.w,height:f.h});$('canvasSize').textContent=f.label;fitCanvas();}
+function selected(){return canvas.getActiveObjects()}
+function addObject(o){canvas.add(o);canvas.setActiveObject(o);canvas.requestRenderAll();scheduleHistory()}
+function saveSnapshot(){if(!canvas||restoring)return;const snap=JSON.stringify({format:$('format').value,bg:canvas.backgroundColor||'#ffffff',data:canvas.toJSON()});if(history[historyIndex]===snap)return;history=history.slice(0,historyIndex+1);history.push(snap);if(history.length>35)history.shift();historyIndex=history.length-1;try{localStorage.setItem('amsss-studio-project',snap)}catch(e){notice('Stockage local indisponible : exporte ton visuel pour le conserver.')}updateHistoryButtons()}
+function scheduleHistory(){clearTimeout(historyTimer);historyTimer=setTimeout(saveSnapshot,350)}
+function updateHistoryButtons(){$('undo').disabled=historyIndex<=0;$('redo').disabled=historyIndex<0||historyIndex>=history.length-1}
+function restoreSnapshot(index){if(index<0||index>=history.length)return;restoring=true;historyIndex=index;const state=JSON.parse(history[index]);$('format').value=state.format;resizeLogical(state.format);canvas.loadFromJSON(state.data,()=>{canvas.backgroundColor=state.bg||'#ffffff';canvas.renderAll();restoring=false;updateHistoryButtons();try{localStorage.setItem('amsss-studio-project',history[index])}catch(e){}})}
+function initCanvas(){if(!window.fabric){notice('Le moteur graphique n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.');return}canvas=new fabric.Canvas('designCanvas',{backgroundColor:'#ffffff',preserveObjectStacking:true,selection:true});canvas.add(new fabric.IText('AMSSS\nSTUDIO',{left:300,top:300,originX:'center',originY:'center',fontFamily:'Arial',fontSize:56,fontWeight:'bold',fill:'#0f172a',textAlign:'center'}));canvas.on('object:added',scheduleHistory);canvas.on('object:removed',scheduleHistory);canvas.on('object:modified',scheduleHistory);canvas.on('text:editing:exited',scheduleHistory);resizeLogical('square');let saved=null;try{saved=localStorage.getItem('amsss-studio-project')}catch(e){}if(saved){try{const state=JSON.parse(saved);history=[saved];historyIndex=0;$('format').value=state.format||'square';resizeLogical(state.format||'square');canvas.loadFromJSON(state.data,()=>{canvas.backgroundColor=state.bg||'#ffffff';canvas.renderAll();saveSnapshot();fitCanvas()})}catch(e){saveSnapshot()}}else saveSnapshot();fitCanvas()}
+$('format').onchange=()=>{resizeLogical($('format').value);scheduleHistory()};
+$('addText').onclick=()=>{if(canvas)addObject(new fabric.IText('Votre texte',{left:logical.w/2,top:logical.h/2,originX:'center',originY:'center',fontFamily:'Arial',fontSize:38,fontWeight:'bold',fill:$('objColor').value}))};
+$('addRect').onclick=()=>{if(canvas)addObject(new fabric.Rect({left:logical.w*.2,top:logical.h*.2,width:logical.w*.45,height:logical.h*.25,rx:12,ry:12,fill:$('objColor').value}))};
+$('addCircle').onclick=()=>{if(canvas)addObject(new fabric.Circle({left:logical.w*.35,top:logical.h*.3,radius:55,fill:$('objColor').value}))};
+$('addLine').onclick=()=>{if(canvas)addObject(new fabric.Line([logical.w*.2,logical.h*.5,logical.w*.8,logical.h*.5],{stroke:$('objColor').value,strokeWidth:8}))};
+$('imageFile').onchange=e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file||!canvas)return;if(file.size>8*1024*1024){notice('Image trop volumineuse. Limite : 8 Mo.');return}if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)){notice('Format non pris en charge. Utilise PNG, JPG, WEBP ou SVG.');return}const reader=new FileReader();reader.onload=()=>fabric.Image.fromURL(reader.result,img=>{if(!img)return;img.scale(Math.min(logical.w*.65/img.width,logical.h*.65/img.height,1));canvas.add(img);canvas.centerObject(img);canvas.setActiveObject(img);canvas.requestRenderAll();scheduleHistory()});reader.readAsDataURL(file)};
+$('objColor').oninput=()=>{if(!canvas)return;selected().forEach(o=>{if(o.type==='line')o.set('stroke',$('objColor').value);else o.set('fill',$('objColor').value)});canvas.requestRenderAll();scheduleHistory()};
+$('bgColor').oninput=()=>{if(!canvas)return;canvas.setBackgroundColor($('bgColor').value,()=>{canvas.requestRenderAll();scheduleHistory()})};
+$('front').onclick=()=>{selected().forEach(o=>canvas.bringToFront(o));canvas.requestRenderAll();scheduleHistory()};
+$('back').onclick=()=>{selected().forEach(o=>canvas.sendToBack(o));canvas.requestRenderAll();scheduleHistory()};
+$('delete').onclick=()=>{selected().forEach(o=>canvas.remove(o));canvas.discardActiveObject();canvas.requestRenderAll();scheduleHistory()};
+$('undo').onclick=()=>restoreSnapshot(historyIndex-1);$('redo').onclick=()=>restoreSnapshot(historyIndex+1);
+$('newDesign').onclick=()=>{if(!confirm('Créer un nouveau visuel ? Tu pourras annuler cette action.'))return;canvas.clear();canvas.backgroundColor='#ffffff';canvas.add(new fabric.IText('AMSSS',{left:logical.w/2,top:logical.h/2,originX:'center',originY:'center',fontSize:54,fontWeight:'bold',fill:'#0f172a'}));canvas.requestRenderAll();scheduleHistory()};
+$('saveDesign').onclick=()=>{saveSnapshot();notice('Projet enregistré sur cet appareil.')};
+function exportBlob(){canvas.discardActiveObject();canvas.renderAll();return new Promise(resolve=>canvas.lowerCanvasEl.toBlob(resolve,'image/png',1))}
+$('export').onclick=()=>{if(!canvas)return;const url=canvas.toDataURL({format:'png',multiplier:3});const a=document.createElement('a');a.href=url;a.download='AMSSS-creative-design.png';a.click();notice('Export PNG HD lancé.')};
+$('share').onclick=async()=>{if(!canvas)return;try{const blob=await exportBlob();if(!blob)throw Error('Export indisponible');const file=new File([blob],'AMSSS-creative-design.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'Création AMSSS'});else{$('export').click();notice('Le partage de fichier n’est pas disponible ici : téléchargement lancé.')}}catch(e){if(e.name!=='AbortError')notice('Partage indisponible. Utilise le téléchargement PNG HD.') }};
+document.addEventListener('keydown',e=>{if(!canvas)return;const tag=e.target.tagName;if(['INPUT','TEXTAREA','SELECT'].includes(tag)||canvas.getActiveObject()?.isEditing)return;if(e.key==='Delete'||e.key==='Backspace')$('delete').click();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click()}});
+window.addEventListener('resize',fitCanvas);
+const MODELS=[
+{name:'Annonce boutique',bg:'#fef3c7',fg:'#172554',lines:['PROMOTION','Votre produit','Prix : 5 000 FCFA','Contact WhatsApp']},
+{name:'Mariage',bg:'#fdf2f8',fg:'#831843',lines:['INVITATION','Prénom & Prénom','La date · L’heure','Le lieu, Niamey']},
+{name:'Baptême',bg:'#dbeafe',fg:'#1e3a8a',lines:['BAPTÊME','Prénom de l’enfant','Date · Heure','Lieu, Niamey']},
+{name:'Soutenance',bg:'#111827',fg:'#f8fafc',lines:['SOUTENANCE','Titre du mémoire','Nom et prénom','Date · Salle']},
+{name:'Rentrée scolaire',bg:'#dcfce7',fg:'#14532d',lines:['RENTRÉE SCOLAIRE','Inscriptions ouvertes','Nom de l’établissement','Contact']},
+{name:'Événement',bg:'#ffedd5',fg:'#7c2d12',lines:['ÉVÉNEMENT','Équipe A  VS  Équipe B','Date · Heure','Lieu']},
+{name:'Nouveau produit',bg:'#e0f2fe',fg:'#0c4a6e',lines:['NOUVEAUTÉ','Nom du produit','Disponible maintenant','Commandez ici']},
+{name:'Carte de visite',bg:'#172554',fg:'#f8fafc',lines:['AMSSS','Nom et prénom','Fonction · Entreprise','Téléphone · Email']}
+];
+MODELS.forEach(m=>{const b=document.createElement('button');b.className='model';b.style.background=m.bg;b.style.color=m.fg;b.textContent=m.name;b.onclick=()=>{if(!confirm('Charger ce modèle et remplacer le visuel actuel ?'))return;$('format').value='square';resizeLogical('square');canvas.clear();canvas.backgroundColor=m.bg;m.lines.forEach((t,i)=>canvas.add(new fabric.IText(t,{left:300,top:125+i*105,originX:'center',originY:'center',fontFamily:'Arial',fontWeight:'bold',fontSize:[58,37,29,24][i],fill:m.fg,textAlign:'center'})));canvas.renderAll();scheduleHistory();document.querySelector('[data-tab="design"]').click()};$('modelGrid').appendChild(b)});
+const motionCard=$('motionCard'),preview=$('motionPreview');let observer=null;
+function updateMotion(){const title=$('motionTitle').value,sub=$('motionSub').value,effect=$('motionEffect').value,bg=$('motionBg').value,fg=$('motionFg').value;$('previewTitle').textContent=title;$('previewSub').textContent=sub;motionCard.style.background=bg;motionCard.style.color=fg;motionCard.className='reveal-card '+(effect==='zoom'?'zoom':effect==='left'?'left':'');if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>entries.forEach(entry=>motionCard.classList.toggle('visible',entry.isIntersecting)),{root:preview,threshold:.25});observer.observe(motionCard);const safe=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const transform=effect==='zoom'?'scale(.82)':effect==='left'?'translateX(-55px)':'translateY(42px)';$('motionCode').textContent='<style>\n.amsss-reveal{opacity:0;transform:'+transform+';transition:opacity .7s ease,transform .7s ease;background:'+bg+';color:'+fg+';padding:54px 20px;border-radius:16px;text-align:center}\n.amsss-reveal.visible{opacity:1;transform:none}\n</style>\n<section class="amsss-reveal">\n <h2>'+safe(title)+'</h2>\n <p>'+safe(sub)+'</p>\n</section>\n<script>\nconst io=new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting&&e.target.classList.add("visible")),{threshold:.25});\ndocument.querySelectorAll(".amsss-reveal").forEach(el=>io.observe(el));\n<\/script>'}
+['motionTitle','motionSub','motionEffect','motionBg','motionFg'].forEach(id=>$(id).addEventListener(id==='motionEffect'?'change':'input',updateMotion));
+$('replay').onclick=()=>{preview.scrollTop=0;motionCard.classList.remove('visible');setTimeout(()=>{preview.scrollTo({top:motionCard.offsetTop-preview.offsetTop-30,behavior:'smooth'})},50)};
+$('copyMotion').onclick=async()=>{try{await navigator.clipboard.writeText($('motionCode').textContent);notice('Code d’animation copié.')}catch(e){notice('Copie impossible : sélectionne le code affiché.') }};
+const effects=[
+{name:'Texte néon',cat:'Texte',css:'font:900 36px Arial;color:#fff;text-shadow:0 0 8px #38bdf8,0 0 28px #38bdf8;animation:neon 1.8s ease-in-out infinite alternate;@keyframes neon{to{text-shadow:0 0 18px #38bdf8,0 0 42px #38bdf8}}',html:'AMSSS'},
+{name:'Dégradé animé',cat:'Texte',css:'font:900 34px Arial;background:linear-gradient(90deg,#f472b6,#38bdf8,#a78bfa,#f472b6);background-size:250%;background-clip:text;color:transparent;-webkit-background-clip:text;animation:gradient 4s linear infinite;@keyframes gradient{to{background-position:250%}}',html:'CRÉATIVITÉ'},
+{name:'Glitch',cat:'Texte',css:'font:900 34px Arial;color:white;animation:glitch 1.6s infinite;@keyframes glitch{0%,90%,100%{text-shadow:none;transform:none}92%{text-shadow:-4px 0 #f43f5e,4px 0 #38bdf8;transform:skewX(8deg)}96%{text-shadow:4px 0 #f43f5e,-4px 0 #38bdf8}}',html:'GLITCH'},
+{name:'Machine à écrire',cat:'Texte',css:'font:700 22px monospace;color:#a5f3fc;overflow:hidden;white-space:nowrap;border-right:3px solid;width:14ch;animation:type 3s steps(14) infinite alternate;@keyframes type{from{width:0}}',html:'Salut Niamey !'},
+{name:'Texte flottant',cat:'Texte',css:'font:900 34px Arial;color:#7dd3fc;animation:float 2.5s ease-in-out infinite;@keyframes float{50%{transform:translateY(-14px)}}',html:'AMSSS'},
+{name:'Bouton lumineux',cat:'Bouton',css:'padding:14px 24px;border-radius:12px;background:#2563eb;color:white;font-weight:bold;box-shadow:0 0 22px #38bdf8;transition:.25s;cursor:pointer',html:'Découvrir'},
+{name:'Bouton pulsation',cat:'Bouton',css:'padding:14px 24px;border-radius:99px;background:#059669;color:white;font-weight:bold;animation:pulse 1.5s infinite;@keyframes pulse{70%{box-shadow:0 0 0 18px #05966900}0%{box-shadow:0 0 0 0 #059669aa}}',html:'WhatsApp'},
+{name:'Bouton 3D',cat:'Bouton',css:'padding:14px 24px;border-radius:10px;background:#22c55e;color:white;font-weight:bold;box-shadow:0 7px #166534;transform:translateY(-4px)',html:'Commander'},
+{name:'Carte verre dépoli',cat:'Carte',css:'width:190px;height:110px;border-radius:16px;background:#ffffff22;border:1px solid #ffffff88;backdrop-filter:blur(9px);box-shadow:0 10px 30px #0005;color:white',html:'Glassmorphism'},
+{name:'Carte flottante',cat:'Carte',css:'width:180px;height:110px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;animation:cardfloat 2.6s ease-in-out infinite;@keyframes cardfloat{50%{transform:translateY(-12px)}}',html:'AMSSS'},
+{name:'Fond étoiles',cat:'Fond',css:'width:100%;height:100%;background-color:#07101d;background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#38bdf8 1px,transparent 2px);background-size:35px 35px,60px 60px;background-position:0 0,20px 20px;animation:stars 5s linear infinite;@keyframes stars{to{background-position:35px 70px,80px 120px}}',html:''},
+{name:'Fond dégradé',cat:'Fond',css:'width:100%;height:100%;background:linear-gradient(120deg,#0f766e,#1d4ed8,#7e22ce);background-size:250%;animation:bgmove 5s ease infinite alternate;@keyframes bgmove{to{background-position:100% 50%}}',html:''},
+{name:'Anneau de chargement',cat:'Chargement',css:'width:58px;height:58px;border:7px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin 1s linear infinite;@keyframes spin{to{transform:rotate(360deg)}}',html:''},
+{name:'Trois points',cat:'Chargement',css:'width:14px;height:14px;border-radius:50%;background:#38bdf8;box-shadow:25px 0 #38bdf8,-25px 0 #38bdf8;animation:dots .8s ease-in-out infinite alternate;@keyframes dots{to{transform:translateY(-9px)}}',html:''},
+{name:'Rebond',cat:'Entrée',css:'font:900 34px Arial;color:#7dd3fc;animation:bounce 1.7s ease infinite;@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-28px)}60%{transform:translateY(-8px)}}',html:'Bienvenue'},
+{name:'Zoom élastique',cat:'Entrée',css:'font:900 34px Arial;color:#f472b6;animation:elastic 2s ease infinite;@keyframes elastic{0%{transform:scale(0)}45%{transform:scale(1.2)}65%{transform:scale(.94)}100%{transform:scale(1)}}',html:'NOUVEAU'}
+];
+let favorites=[];try{favorites=JSON.parse(localStorage.getItem('amsss-effect-favorites')||'[]')}catch(e){}
+let activeCat='Tout';
+const categories=['Tout','★ Favoris',...new Set(effects.map(x=>x.cat))];
+categories.forEach(cat=>{const b=document.createElement('button');b.className='small '+(cat==='Tout'?'primary':'ghost');b.textContent=cat;b.onclick=()=>{activeCat=cat;document.querySelectorAll('#effectCats button').forEach(x=>x.className='small '+(x.textContent===cat?'primary':'ghost'));renderEffects()};$('effectCats').appendChild(b)});
+function renderEffects(){const q=$('effectSearch').value.toLowerCase();$('effectGrid').innerHTML='';const shown=effects.filter(f=>(activeCat==='Tout'||f.cat===activeCat||(activeCat==='★ Favoris'&&favorites.includes(f.name)))&&f.name.toLowerCase().includes(q));$('effectCount').textContent=shown.length+' effet(s)';shown.forEach((f)=>{const card=document.createElement('article');card.className='tile';const title=document.createElement('h3');title.textContent=f.name;const demo=document.createElement('div');demo.className='demo';const css=f.css.replace(/@keyframes\s+[\w-]+/g,'@keyframes amsssDemo');const style=document.createElement('style');style.textContent='.effectDemo{'+css.split('@keyframes')[0]+'}'+(css.includes('@keyframes')?'@keyframes amsssDemo'+css.split('@keyframes').slice(1).join('@keyframes'):'');const item=document.createElement('div');item.className='effectDemo';item.textContent=f.html;demo.append(style,item);const row=document.createElement('div');row.className='row';const copy=document.createElement('button');copy.className='good small';copy.textContent='Copier le CSS';copy.onclick=async()=>{try{await navigator.clipboard.writeText('.mon-effet{'+f.css+'}');notice('CSS copié : '+f.name)}catch(e){notice('Copie indisponible sur cet appareil.')}};const fav=document.createElement('button');fav.className='ghost small';fav.textContent=favorites.includes(f.name)?'★':'☆';fav.setAttribute('aria-label','Ajouter aux favoris');fav.onclick=()=>{favorites=favorites.includes(f.name)?favorites.filter(x=>x!==f.name):[...favorites,f.name];try{localStorage.setItem('amsss-effect-favorites',JSON.stringify(favorites))}catch(e){}fav.textContent=favorites.includes(f.name)?'★':'☆';if(activeCat==='★ Favoris')renderEffects()};row.append(copy,fav);card.append(title,demo,row);$('effectGrid').appendChild(card)})}
+$('effectSearch').oninput=renderEffects;renderEffects();updateMotion();initCanvas();
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{if(!installPrompt){notice('Ouvre le menu du navigateur puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true};
+window.addEventListener('appinstalled',()=>notice('AMSSS Creative Suite est installée.'));
+if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)notice('Une mise à jour est disponible. Recharge la page pour l’appliquer.')})})}).catch(()=>notice('Le mode hors connexion n’a pas pu être activé.')))}
+})();
+</script>
+</body>
+</html>
