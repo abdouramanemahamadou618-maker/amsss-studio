@@ -10,6 +10,7 @@ presets.forEach(p=>{const o=document.createElement('option');o.value=p[0];o.text
 function dims(){return s.format==='story'?[1080,1920]:s.format==='square'?[1080,1080]:[1920,1080]}
 function fit(){const d=dims();cv.width=d[0];cv.height=d[1];draw(s.t)}
 function preset(id){s.preset=id;v('mlPreset').value=id;v('mlDesc').textContent=presets.find(p=>p[0]===id)[2];document.querySelectorAll('.ml-preset').forEach((b,i)=>b.classList.toggle('active',presets[i][0]===id));draw(s.t)}
+window.AMSSSMotionApply=id=>{preset(id);document.querySelector('[data-tab=motionlab]').click();v('mlMsg').textContent='Effet appliqué au projet Motion Studio.'};
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
 function draw(t){const w=cv.width,h=cv.height,p=clamp(t/s.duration),e=ease(clamp(p*2.5)),cx=w/2,cy=h*.48,fs=s.size*w/1080; c.clearRect(0,0,w,h);let g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,s.bg);g.addColorStop(1,'#030914');c.fillStyle=g;c.fillRect(0,0,w,h);let glow=c.createRadialGradient(w*.72,h*.27,0,w*.72,h*.27,w*.75);glow.addColorStop(0,s.accent+'55');glow.addColorStop(1,s.accent+'00');c.fillStyle=glow;c.fillRect(0,0,w,h);
 c.save();c.globalAlpha=.1;c.strokeStyle='#d8f7ff';for(let x=0;x<w;x+=w/12){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=0;y<h;y+=h/18){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}c.restore();
