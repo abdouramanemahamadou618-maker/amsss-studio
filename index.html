@@ -185,7 +185,7 @@ function renderEffects(){
   copy.onclick=async()=>{try{await navigator.clipboard.writeText(compileEffect(f.css,'.mon-effet','export_'+uid));notice('CSS complet copié : '+f.name)}catch(e){notice('Copie indisponible sur cet appareil.')}};
   const fav=document.createElement('button');fav.className='ghost small';fav.textContent=favorites.includes(f.name)?'★':'☆';fav.setAttribute('aria-label','Ajouter aux favoris');
   fav.onclick=()=>{favorites=favorites.includes(f.name)?favorites.filter(x=>x!==f.name):[...favorites,f.name];try{localStorage.setItem('amsss-effect-favorites',JSON.stringify(favorites))}catch(e){}fav.textContent=favorites.includes(f.name)?'★':'☆';if(activeCat==='★ Favoris')renderEffects()};
-  row.append(copy,fav);card.append(title,demo,row);$('effectGrid').appendChild(card)
+  const use=document.createElement('button');use.className='primary small';use.textContent='Motion';use.onclick=()=>{const map={'Texte néon':'kinetic','Dégradé animé':'light','Glitch':'glitch','Machine à écrire':'type','Texte flottant':'orbit','Bouton lumineux':'cinema','Bouton pulsation':'elastic','Bouton 3D':'kinetic','Carte verre dépoli':'blur','Carte flottante':'parallax','Fond étoiles':'parallax','Fond dégradé':'light','Anneau de chargement':'orbit','Trois points':'elastic','Rebond':'elastic','Zoom élastique':'zoom'};if(window.AMSSSMotionApply)window.AMSSSMotionApply(map[f.name]||'cinema');else notice('Motion Studio se charge. Réessaie dans un instant.')};row.append(copy,use,fav);card.append(title,demo,row);$('effectGrid').appendChild(card)
  })
 }
 $('effectSearch').oninput=renderEffects;renderEffects();updateMotion();initCanvas();
