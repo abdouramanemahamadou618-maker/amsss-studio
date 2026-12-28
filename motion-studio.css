@@ -1,0 +1,3 @@
+/* AMSSS Motion Studio — fallback styles for the mobile workspace. */
+#tab-motionlab{min-width:0}
+#tab-motionlab .ml-card{overflow:hidden}
