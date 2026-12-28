@@ -93,7 +93,7 @@ const pages={privacy:'<h2>Confidentialité</h2><p>AMSSS Creative Suite ne demand
 document.querySelector('footer').addEventListener('click',e=>{const p=e.target.dataset.page;if(p)showDialog(pages[p])});
 let canvas=null,logical={w:600,h:600},history=[],historyIndex=-1,historyTimer=null,restoring=false;
 const FORMATS={square:{w:600,h:600,label:'600 × 600 px'},story:{w:338,h:600,label:'338 × 600 px'},poster:{w:424,h:600,label:'424 × 600 px'},wide:{w:600,h:338,label:'600 × 338 px'}};
-function fitCanvas(){if(!canvas)return;const wrap=$('canvasWrap');const max=Math.max(180,wrap.clientWidth-24);const ratio=Math.min(1,max/logical.w);const el=canvas.lowerCanvasEl;const upper=canvas.upperCanvasEl;[el,upper].forEach(x=>{x.style.width=(logical.w*ratio)+'px';x.style.height=(logical.h*ratio)+'px'});wrap.style.minHeight=(logical.h*ratio+24)+'px';}
+function fitCanvas(){if(!canvas)return;const wrap=$('canvasWrap');const max=Math.max(180,wrap.clientWidth-24);const ratio=Math.min(1,max/logical.w);const width=Math.round(logical.w*ratio),height=Math.round(logical.h*ratio);const el=canvas.lowerCanvasEl;const upper=canvas.upperCanvasEl;[el,upper].forEach(x=>{x.style.width=width+'px';x.style.height=height+'px'});if(canvas.wrapperEl){canvas.wrapperEl.style.width=width+'px';canvas.wrapperEl.style.height=height+'px'}wrap.style.minHeight=(height+24)+'px';}
 function resizeLogical(key){const f=FORMATS[key]||FORMATS.square;logical={w:f.w,h:f.h};canvas.setDimensions({width:f.w,height:f.h});$('canvasSize').textContent=f.label;fitCanvas();}
 function selected(){return canvas.getActiveObjects()}
 function addObject(o){canvas.add(o);canvas.setActiveObject(o);canvas.requestRenderAll();scheduleHistory()}
