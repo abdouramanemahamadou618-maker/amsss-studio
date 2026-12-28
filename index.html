@@ -10,6 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
+<link rel="stylesheet" href="./motion-studio.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#0b1120;--panel:#111c30;--panel2:#17243a;--line:#263750;--cyan:#38bdf8;--green:#10b981;--text:#f8fafc;--muted:#9fb0c5;--danger:#ef4444}
@@ -38,7 +39,7 @@ dialog{max-width:min(92vw,520px);border:1px solid #3b506a;border-radius:16px;bac
  <div class="brand"><img src="./icon.svg" alt="AMSSS"><div><h1>AMSSS Creative Suite</h1><small>La créativité, sans abonnement.</small></div></div>
  <div class="top-actions"><button id="installBtn" class="primary" hidden>Installer l’app</button><button id="helpBtn" class="ghost small">Aide</button></div>
  <nav class="tabs" aria-label="Navigation principale">
-  <button data-tab="models">Modèles</button><button data-tab="design" class="active">Studio Design</button><button data-tab="scroll">Motion</button><button data-tab="inspi">Inspirations</button>
+  <button data-tab="models">Modèles</button><button data-tab="design" class="active">Studio Design</button><button data-tab="scroll">Motion</button><button data-tab="inspi">Inspirations</button><button data-tab="motionlab">Motion Studio</button>
  </nav>
 </header>
 <div id="notice" role="status"></div>
@@ -78,6 +79,7 @@ dialog{max-width:min(92vw,520px);border:1px solid #3b506a;border-radius:16px;bac
  <div class="panel"><h2>Inspirations & effets</h2><label>Rechercher<input id="effectSearch" placeholder="Ex. néon, bouton, fond…"></label><div id="effectCats" class="tool-grid"></div><p class="muted">Prévisualise un effet et copie son code pour le réutiliser sur ton site.</p></div>
  <div class="stage"><div class="stage-head"><h2>Bibliothèque d’effets CSS</h2><span class="muted" id="effectCount"></span></div><div id="effectGrid" class="library"></div></div>
 </section>
+<section id="tab-motionlab" class="workspace"></section>
 </main>
 <footer>AMSSS Technological Innovation · Niamey, Niger · <button data-page="privacy">Confidentialité</button><button data-page="terms">Conditions</button><button data-page="about">À propos</button></footer>
 <dialog id="dialog"><div id="dialogContent"></div><form method="dialog"><button class="primary">Fermer</button></form></dialog>
@@ -159,7 +161,33 @@ let favorites=[];try{favorites=JSON.parse(localStorage.getItem('amsss-effect-fav
 let activeCat='Tout';
 const categories=['Tout','★ Favoris',...new Set(effects.map(x=>x.cat))];
 categories.forEach(cat=>{const b=document.createElement('button');b.className='small '+(cat==='Tout'?'primary':'ghost');b.textContent=cat;b.onclick=()=>{activeCat=cat;document.querySelectorAll('#effectCats button').forEach(x=>x.className='small '+(x.textContent===cat?'primary':'ghost'));renderEffects()};$('effectCats').appendChild(b)});
-function renderEffects(){const q=$('effectSearch').value.toLowerCase();$('effectGrid').innerHTML='';const shown=effects.filter(f=>(activeCat==='Tout'||f.cat===activeCat||(activeCat==='★ Favoris'&&favorites.includes(f.name)))&&f.name.toLowerCase().includes(q));$('effectCount').textContent=shown.length+' effet(s)';shown.forEach((f)=>{const card=document.createElement('article');card.className='tile';const title=document.createElement('h3');title.textContent=f.name;const demo=document.createElement('div');demo.className='demo';const css=f.css.replace(/@keyframes\s+[\w-]+/g,'@keyframes amsssDemo');const style=document.createElement('style');style.textContent='.effectDemo{'+css.split('@keyframes')[0]+'}'+(css.includes('@keyframes')?'@keyframes amsssDemo'+css.split('@keyframes').slice(1).join('@keyframes'):'');const item=document.createElement('div');item.className='effectDemo';item.textContent=f.html;demo.append(style,item);const row=document.createElement('div');row.className='row';const copy=document.createElement('button');copy.className='good small';copy.textContent='Copier le CSS';copy.onclick=async()=>{try{await navigator.clipboard.writeText('.mon-effet{'+f.css+'}');notice('CSS copié : '+f.name)}catch(e){notice('Copie indisponible sur cet appareil.')}};const fav=document.createElement('button');fav.className='ghost small';fav.textContent=favorites.includes(f.name)?'★':'☆';fav.setAttribute('aria-label','Ajouter aux favoris');fav.onclick=()=>{favorites=favorites.includes(f.name)?favorites.filter(x=>x!==f.name):[...favorites,f.name];try{localStorage.setItem('amsss-effect-favorites',JSON.stringify(favorites))}catch(e){}fav.textContent=favorites.includes(f.name)?'★':'☆';if(activeCat==='★ Favoris')renderEffects()};row.append(copy,fav);card.append(title,demo,row);$('effectGrid').appendChild(card)})}
+function compileEffect(css,selector,id){
+ const frames=[];
+ const declarations=css.replace(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g,(all,name,body)=>{const unique='amsss_'+id+'_'+name;frames.push('@keyframes '+unique+'{'+body+'}');return ''});
+ let clean=declarations;
+ const names=[...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]);
+ names.forEach(name=>{clean=clean.replace(new RegExp('(^|[\\s,])'+name+'(?=\\s|,|$)','g'),'$1amsss_'+id+'_'+name)});
+ return selector+'{'+clean+'}'+frames.join('');
+}
+function renderEffects(){
+ const q=$('effectSearch').value.toLowerCase();$('effectGrid').innerHTML='';
+ const shown=effects.filter(f=>(activeCat==='Tout'||f.cat===activeCat||(activeCat==='★ Favoris'&&favorites.includes(f.name)))&&f.name.toLowerCase().includes(q));
+ $('effectCount').textContent=shown.length+' effet(s)';
+ shown.forEach(f=>{
+  const card=document.createElement('article');card.className='tile';
+  const title=document.createElement('h3');title.textContent=f.name;
+  const demo=document.createElement('div');demo.className='demo';
+  const item=document.createElement('div');item.className='effectDemo';item.textContent=f.html;
+  const uid='e'+effects.indexOf(f),style=document.createElement('style');style.textContent=compileEffect(f.css,'.effectDemo',uid);
+  demo.append(style,item);
+  const row=document.createElement('div');row.className='row';
+  const copy=document.createElement('button');copy.className='good small';copy.textContent='Copier le CSS';
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(compileEffect(f.css,'.mon-effet','export_'+uid));notice('CSS complet copié : '+f.name)}catch(e){notice('Copie indisponible sur cet appareil.')}};
+  const fav=document.createElement('button');fav.className='ghost small';fav.textContent=favorites.includes(f.name)?'★':'☆';fav.setAttribute('aria-label','Ajouter aux favoris');
+  fav.onclick=()=>{favorites=favorites.includes(f.name)?favorites.filter(x=>x!==f.name):[...favorites,f.name];try{localStorage.setItem('amsss-effect-favorites',JSON.stringify(favorites))}catch(e){}fav.textContent=favorites.includes(f.name)?'★':'☆';if(activeCat==='★ Favoris')renderEffects()};
+  row.append(copy,fav);card.append(title,demo,row);$('effectGrid').appendChild(card)
+ })
+}
 $('effectSearch').oninput=renderEffects;renderEffects();updateMotion();initCanvas();
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
@@ -168,5 +196,6 @@ window.addEventListener('appinstalled',()=>notice('AMSSS Creative Suite est inst
 if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)notice('Une mise à jour est disponible. Recharge la page pour l’appliquer.')})})}).catch(()=>notice('Le mode hors connexion n’a pas pu être activé.')))}
 })();
 </script>
+<script src="./motion-studio.js" defer></script>
 </body>
 </html>
