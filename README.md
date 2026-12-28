@@ -22,6 +22,8 @@ Projet statique, sans compilation :
 - Manifeste : `manifest.webmanifest`.
 - Service worker : `sw.js`.
 
+Le site est publié sur Cloudflare Pages à l’adresse https://amsss-studio.pages.dev. Les commits sur `main` déclenchent les déploiements de production.
+
 Le site doit être servi en HTTPS pour activer l’installation PWA et le service worker.
 
 ## Ressources externes
