@@ -1,11 +1,13 @@
-const CACHE_NAME = "amsss-creative-v4";
+const CACHE_NAME = "amsss-creative-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
   "./motion-studio.js",
-  "./motion-studio.css"
+  "./motion-studio.css",
+  "./video-ai.css",
+  "./video-ai.js"
 ];
 
 self.addEventListener("install", event => {
