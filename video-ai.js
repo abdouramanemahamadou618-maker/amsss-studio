@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const spaceInput = $("vaiSpace");
   if (!spaceInput) return;
-  const savedSpace = localStorage.getItem("amsss-video-ai-space") || "";
+  const savedSpace = localStorage.getItem("amsss-video-ai-space") || "amsss-studio/amsss-video-ai";
   spaceInput.value = savedSpace;
   $("vaiSteps").addEventListener("input", () => $("vaiStepsOut").textContent = $("vaiSteps").value);
   spaceInput.addEventListener("change", () => {
