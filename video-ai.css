@@ -1,0 +1,7 @@
+#tab-videoai{grid-template-columns:minmax(260px,330px) minmax(0,1fr)}
+#tab-videoai .vai-preview{min-height:320px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#18344a,#07101d 75%);border:1px solid #30465f;border-radius:14px;overflow:hidden;padding:12px;color:#91a9bf;text-align:center}
+#tab-videoai .vai-preview video{width:100%;max-height:65vh;border-radius:10px;background:#000}
+#tab-videoai .vai-download{display:inline-block;margin-top:14px;color:#6ee7c1;font-weight:700;text-decoration:none}
+#tab-videoai .vai-download:hover{text-decoration:underline}
+#tab-videoai output{float:right;color:#6ee7c1}
+@media(max-width:850px){#tab-videoai{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{font-size:.62rem;padding:8px 2px}}
