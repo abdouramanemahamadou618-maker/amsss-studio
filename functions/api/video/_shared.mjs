@@ -14,13 +14,14 @@ export function json(data, status = 200) {
 }
 
 export function isSameOrigin(request) {
+  const targetOrigin = new URL(request.url).origin;
   const origin = request.headers.get("Origin");
-  if (!origin) return false;
-  try {
-    return origin === new URL(request.url).origin;
-  } catch {
-    return false;
+  if (origin) return origin === targetOrigin;
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try { return new URL(referer).origin === targetOrigin; } catch { return false; }
   }
+  return request.headers.get("Sec-Fetch-Site") === "same-origin";
 }
 
 export function getSpaceBase(env) {
