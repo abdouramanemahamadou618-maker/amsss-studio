@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<link rel="stylesheet" href="./motion-studio.css">
+<link rel="stylesheet" href="./motion-studio.css"><link rel="stylesheet" href="./video-ai.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#0b1120;--panel:#111c30;--panel2:#17243a;--line:#263750;--cyan:#38bdf8;--green:#10b981;--text:#f8fafc;--muted:#9fb0c5;--danger:#ef4444}
@@ -39,7 +39,7 @@ dialog{max-width:min(92vw,520px);border:1px solid #3b506a;border-radius:16px;bac
  <div class="brand"><img src="./icon.svg" alt="AMSSS"><div><h1>AMSSS Creative Suite</h1><small>La créativité, sans abonnement.</small></div></div>
  <div class="top-actions"><button id="installBtn" class="primary" hidden>Installer l’app</button><button id="helpBtn" class="ghost small">Aide</button></div>
  <nav class="tabs" aria-label="Navigation principale">
-  <button data-tab="models">Modèles</button><button data-tab="design" class="active">Studio Design</button><button data-tab="scroll">Motion</button><button data-tab="inspi">Inspirations</button><button data-tab="motionlab">Motion Studio</button>
+  <button data-tab="models">Modèles</button><button data-tab="design" class="active">Studio Design</button><button data-tab="scroll">Motion</button><button data-tab="inspi">Inspirations</button><button data-tab="motionlab">Motion Studio</button><button data-tab="videoai">IA Vidéo</button>
  </nav>
 </header>
 <div id="notice" role="status"></div>
@@ -80,6 +80,27 @@ dialog{max-width:min(92vw,520px);border:1px solid #3b506a;border-radius:16px;bac
  <div class="stage"><div class="stage-head"><h2>Bibliothèque d’effets CSS</h2><span class="muted" id="effectCount"></span></div><div id="effectGrid" class="library"></div></div>
 </section>
 <section id="tab-motionlab" class="workspace"></section>
+<section id="tab-videoai" class="workspace">
+ <aside class="panel">
+  <h2>AMSSS Video AI</h2>
+  <p class="muted">Génère une courte vidéo à partir d'un texte ou anime une image avec notre moteur Wan 2.2.</p>
+  <label>Identifiant du Space Hugging Face<input id="vaiSpace" placeholder="ton-utilisateur/amsss-video-ai" autocomplete="off"></label>
+  <p class="hint">À renseigner lorsque le Space AMSSS sera créé et activé sur ZeroGPU.</p>
+  <label>Décris la scène<textarea id="vaiPrompt" rows="5" maxlength="1200" placeholder="Décris le sujet, le mouvement, le décor, la lumière et le style cinématographique…"></textarea></label>
+  <label>Image de départ (facultatif)<input id="vaiImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <label>Format<select id="vaiAspect"><option>Paysage 16:9</option><option>Portrait 9:16</option><option>Carré 1:1</option></select></label>
+  <label>Qualité / étapes <output id="vaiStepsOut">16</output><input id="vaiSteps" type="range" min="10" max="24" step="2" value="16"></label>
+  <button id="vaiGenerate" class="primary">Générer ma vidéo</button>
+  <p id="vaiStatus" class="hint" role="status">Le moteur IA sera activé dès que le Space ZeroGPU sera disponible.</p>
+  <p class="muted">Les prompts et images envoyés sont transmis au Space Hugging Face configuré. N’envoie pas de données confidentielles.</p>
+ </aside>
+ <div class="stage">
+  <div class="stage-head"><h2>Aperçu de la génération</h2><span class="muted">Wan 2.2 · 24 FPS</span></div>
+  <div class="vai-preview"><div id="vaiEmpty">🎬<br>Ta prochaine création vidéo apparaîtra ici.</div><video id="vaiVideo" controls playsinline hidden></video></div>
+  <a id="vaiDownload" class="vai-download" hidden>Télécharger la vidéo MP4</a>
+  <p class="hint">Le profil de départ vise des clips de 2 secondes. Le quota GPU gratuit est limité et la génération peut être mise en attente.</p>
+ </div>
+</section>
 </main>
 <footer>AMSSS Technological Innovation · Niamey, Niger · <button data-page="privacy">Confidentialité</button><button data-page="terms">Conditions</button><button data-page="about">À propos</button></footer>
 <dialog id="dialog"><div id="dialogContent"></div><form method="dialog"><button class="primary">Fermer</button></form></dialog>
@@ -196,6 +217,6 @@ window.addEventListener('appinstalled',()=>notice('AMSSS Creative Suite est inst
 if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)notice('Une mise à jour est disponible. Recharge la page pour l’appliquer.')})})}).catch(()=>notice('Le mode hors connexion n’a pas pu être activé.')))}
 })();
 </script>
-<script src="./motion-studio.js" defer></script>
+<script src="./motion-studio.js" defer></script><script type="module" src="./video-ai.js"></script>
 </body>
 </html>
