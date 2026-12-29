@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1120">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="AMSSS Studio">
 <meta name="description" content="AMSSS Creative Suite : créez des visuels, explorez des effets et préparez vos animations depuis votre téléphone ou ordinateur.">
 <meta name="color-scheme" content="dark">
 <title>AMSSS Creative Suite</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
+<link rel="icon" sizes="192x192" href="./icon.svg">
 <link rel="stylesheet" href="./motion-studio.css"><link rel="stylesheet" href="./video-ai.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
 <style>
@@ -37,7 +42,7 @@ dialog{max-width:min(92vw,520px);border:1px solid #3b506a;border-radius:16px;bac
 <div id="splash" aria-hidden="true"><img src="./icon.svg" alt=""></div>
 <header>
  <div class="brand"><img src="./icon.svg" alt="AMSSS"><div><h1>AMSSS Creative Suite</h1><small>La créativité, sans abonnement.</small></div></div>
- <div class="top-actions"><button id="installBtn" class="primary" hidden>Installer l’app</button><button id="helpBtn" class="ghost small">Aide</button></div>
+ <div class="top-actions"><button id="installBtn" class="primary" type="button">Installer l’app</button><button id="helpBtn" class="ghost small">Aide</button></div>
  <nav class="tabs" aria-label="Navigation principale">
   <button data-tab="models">Modèles</button><button data-tab="design" class="active">Studio Design</button><button data-tab="scroll">Motion</button><button data-tab="inspi">Inspirations</button><button data-tab="motionlab">Motion Studio</button><button data-tab="videoai">IA Vidéo</button>
  </nav>
@@ -211,8 +216,8 @@ function renderEffects(){
 }
 $('effectSearch').oninput=renderEffects;renderEffects();updateMotion();initCanvas();
 let installPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
-$('installBtn').onclick=async()=>{if(!installPrompt){notice('Ouvre le menu du navigateur puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;$('installBtn').textContent='Installer l’app'});
+$('installBtn').onclick=async()=>{if(!installPrompt){notice('Pour installer AMSSS : dans Chrome, ouvre le menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Sur iPhone : Partager → Sur l’écran d’accueil.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true};
 window.addEventListener('appinstalled',()=>notice('AMSSS Creative Suite est installée.'));
 if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)notice('Une mise à jour est disponible. Recharge la page pour l’appliquer.')})})}).catch(()=>notice('Le mode hors connexion n’a pas pu être activé.')))}
 })();
