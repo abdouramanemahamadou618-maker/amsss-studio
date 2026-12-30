@@ -1,4 +1,4 @@
-const CACHE_NAME = "amsss-creative-v7";
+const CACHE_NAME = "amsss-creative-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
